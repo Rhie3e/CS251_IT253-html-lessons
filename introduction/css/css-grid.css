@@ -34,9 +34,28 @@ table, th, td {
   object-fit: cover;
 }
 
+.menu ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  background-color: navy;
+  text-align: center;
+  padding: 10px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
 .content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -44,12 +63,37 @@ table, th, td {
   margin-bottom: 0;
 }
 
-#gallery {
+#education {
+  grid-column: span 2;
+}
+
+#goals, #gallery {
   grid-column: 1 / -1;
 }
 
 .gallery {
   display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  #education {
+    grid-column: auto;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
   grid-template-columns: repeat(auto-fill, 200px);
   gap: 10px;
   justify-content: center;
