@@ -37,29 +37,41 @@ table, th, td {
 .menu ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  justify-content: space-between;
+  gap: 10px;
   list-style: none;
   padding: 0;
 }
 
+.menu li {
+  flex: 1 1 140px;
+  background-color: navy;
+  text-align: center;
+  padding: 10px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
 .content {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 20px;
 }
 
 .section {
-  flex: 1 1 300px;
   margin-bottom: 0;
 }
 
 #gallery {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
 }
 
 .gallery {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 200px);
   gap: 10px;
   justify-content: center;
 }
